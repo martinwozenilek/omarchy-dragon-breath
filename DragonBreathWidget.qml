@@ -6,7 +6,8 @@ import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
-// Dragon Breath: a dragon on the bar, in the warning colour from 80 °C on the hottest CPU core and urgent from 90 °C.
+// Dragon Breath: a thermometer on the bar that follows the hottest CPU core (low below 50 °C, normal, high in the warning
+// colour from 80 °C, alert in the urgent colour from 90 °C).
 // Click opens a card with the CPU, the fan, the power profile, the Surface EC's own platform profile
 // and its board sensors. Everything is read from /sys by sampler.sh (read-only, no root); parts a
 // machine doesn't have (EC sensors, fan, EC profile) are left out.
@@ -66,7 +67,8 @@ BarWidget {
     id: button
     anchors.fill: parent
     bar: root.bar
-    text: "\ueef8"
+    // Material Design thermometers (Nerd Font): low, normal, high, alert, chosen by Model.thermometer().
+    text: ({ low: "\u{F10C3}", normal: "\u{F050F}", high: "\u{F10C2}", alert: "\u{F0E01}" })[Model.thermometer(root.cpu)]
     active: root.heat !== "normal"
     activeColor: root.heat === "hot" ? Commons.Color.urgent : Commons.Color.warning
     tooltipText: isNaN(root.cpu) ? strings.t("tooltip.none") : strings.t("tooltip").arg(root.degrees(root.cpu))
@@ -105,11 +107,19 @@ BarWidget {
       width: parent.width
       spacing: Style.space(8)
 
-      Label {
-        width: parent.width
-        text: "  " + strings.t("title")
-        font.pixelSize: Style.font.subtitle
-        font.bold: true
+      Row {
+        spacing: Style.space(8)
+        Label {
+          anchors.verticalCenter: parent.verticalCenter
+          text: "\u{F0238}"  // md-fire
+          font.pixelSize: Math.round(Style.font.subtitle * 1.3)
+        }
+        Label {
+          anchors.verticalCenter: parent.verticalCenter
+          text: strings.t("title")
+          font.pixelSize: Style.font.subtitle
+          font.bold: true
+        }
       }
 
       ValueRow {

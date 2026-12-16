@@ -1,6 +1,8 @@
 // Pure logic for Dragon Breath; no QML, tested with node (tests/model.test.js).
 
-// Thresholds for the bar value, in °C.
+// Thresholds for the bar icon, in °C: below COOL the low thermometer, from WARM the high one (warning colour),
+// from HOT the alert one (urgent colour).
+var COOL = 50
 var WARM = 80
 var HOT = 90
 
@@ -57,6 +59,12 @@ function hottest(list) {
   return m
 }
 
+// Which thermometer the bar shows: "low", "normal", "high" or "alert".
+function thermometer(t) {
+  if (isNaN(t)) return "normal"
+  return t >= HOT ? "alert" : t >= WARM ? "high" : t >= COOL ? "normal" : "low"
+}
+
 // "normal", "warm" or "hot" for a temperature in °C.
 function level(t) {
   if (isNaN(t)) return "normal"
@@ -64,5 +72,5 @@ function level(t) {
 }
 
 if (typeof module !== "undefined") {
-  module.exports = { WARM: WARM, HOT: HOT, parse: parse, hottest: hottest, level: level }
+  module.exports = { COOL: COOL, WARM: WARM, HOT: HOT, parse: parse, hottest: hottest, level: level, thermometer: thermometer }
 }

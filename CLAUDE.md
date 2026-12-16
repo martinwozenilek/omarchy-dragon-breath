@@ -3,8 +3,9 @@
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 Dragon Breath is an Omarchy shell plugin (QML, runs inside the long-lived `omarchy-shell` Quickshell process), plugin id
-`dragonbreath.thermal`. The bar shows only a dragon glyph (Font Awesome `fa-dragon`, U+EEF8): normal colour, the theme's `warning`
-from 80 °C on the hottest CPU core, `urgent` from 90 °C. The temperature itself is shown only in the card and the tooltip (the user
+`dragonbreath.thermal`. The bar shows only a thermometer that follows the hottest CPU core (Material Design glyphs from the Nerd
+Font, picked by `Model.thermometer()`): `md-thermometer_low` below 50 °C, `md-thermometer` from 50, `md-thermometer_high` in the
+theme's `warning` colour from 80, `md-thermometer_alert` in `urgent` from 90. The temperature itself is shown only in the card and the tooltip (the user
 asked for that). The card lists CPU (hottest core), board (hottest Surface EC sensor), fan, Linux power profile, the Surface EC's own
 platform profile and every EC board sensor. Read-only, no root. Written and tested on a Surface Laptop 8 15" (Snapdragon X2 Elite);
 the hardware background is in `~/Development/surface-laptop-8-omarchy` (`power.md`, `sensors.md`). Sibling plugin with the same
@@ -20,9 +21,10 @@ omarchy agent look plugin .                    # render the bar icon offscreen, 
 omarchy agent look plugin . --set sampling=false --set 'sample={"cpu":93,"ec":[],"fan":0,"ecProfile":""}'   # preview a state
 ```
 
-Installing for testing: the plugin in `~/.config/omarchy/plugins/dragonbreath.thermal` is a **copy** of this repo, not a link.
-A symlink pointing outside `~/.config` isn't watched by the shell ("Module path … is outside of the config folder"), so copy:
-`rsync -a --exclude .git ./ ~/.config/omarchy/plugins/dragonbreath.thermal/`. **`omarchy-shell shell reloadPlugins` keeps the old
+Installing for testing: the plugin in `~/.config/omarchy/plugins/dragonbreath.thermal` is a **copy** of this repo:
+`rsync -a --delete --exclude .git ./ ~/.config/omarchy/plugins/dragonbreath.thermal/` (a symlink to this repo didn't pick up changes).
+The log line "quickshell.qmlscanner: Module path … is outside of the config folder" appears for every third-party plugin and is harmless.
+**`omarchy-shell shell reloadPlugins` keeps the old
 QML cached**: after changing any `.qml`, run `omarchy-restart-shell`, or the bar shows old code. The card exists only on the real bar:
 check it with `omarchy agent computer screenshot --foreground --region …` after a click on the icon (screenshot before clicking inside
 the card, since a click where no card is open lands in the window underneath).
@@ -38,8 +40,8 @@ the card, since a click where no card is open lands in the window underneath).
 - **`Model.js`**: pure logic, no QML, tested with node (exports via `module.exports` at the end, no `.pragma library`). `parse()`
   validates and bounds everything (numbers by regex, labels stripped to `[A-Za-z0-9 _.:+-]`, max 24 chars / 32 sensors), sorts EC
   channels by number and adds "(2)" to repeated labels (the Surface Laptop 8 EC names channels 1–5 and 9–12 both `I_RTS…`).
-  Thresholds `WARM`/`HOT` live here.
-- **`DragonBreathWidget.qml`**: `Process` + `Timer` (with `triggeredOnStart`) for sampling, `PopupCard` for the card,
+  Thresholds `COOL`/`WARM`/`HOT` and `thermometer()` live here.
+- **`DragonBreathWidget.qml`**: `Process` + `Timer` (with `triggeredOnStart`) for sampling, `PopupCard` for the card (title with the `md-fire` glyph),
   `PowerProfiles.profile` (Quickshell.Services.UPower) for the Linux profile. Rows for parts a machine lacks (EC sensors, fan,
   EC profile) are hidden. `sampling` exists only so previews can freeze `sample`.
 - Strings: `i18n/en.json`, `i18n/de.json` (keep both in step). Every text sink uses `Text.PlainText`.
