@@ -1,0 +1,20 @@
+{
+  "title": "Dragon Breath",
+  "tooltip": "Heißester CPU-Kern: %1",
+  "tooltip.none": "Keine CPU-Temperatur gefunden",
+  "cpu": "CPU (heißester Kern)",
+  "board": "Platine (heißester EC-Sensor)",
+  "fan": "Lüfter",
+  "fan.off": "Aus",
+  "fan.rpm": "%1 U/min",
+  "power": "Energieprofil",
+  "power.power-saver": "Energiesparen",
+  "power.balanced": "Ausgewogen",
+  "power.performance": "Leistung",
+  "ecprofile": "EC-Profil",
+  "ecprofile.low-power": "Stromsparend",
+  "ecprofile.balanced": "Ausgewogen",
+  "ecprofile.balanced-performance": "Ausgewogen, mehr Leistung",
+  "ecprofile.performance": "Leistung",
+  "sensors": "EC-Platinensensoren"
+}

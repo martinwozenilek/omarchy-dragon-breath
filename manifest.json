@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "dragonbreath.thermal",
+  "name": "Dragon Breath",
+  "version": "0.1.0",
+  "author": "martinwozenilek",
+  "description": "Shows how hot a Snapdragon laptop runs and how hard it breathes: the hottest CPU core on the bar; CPU, Surface EC board sensors, fan, power profile and EC profile in its card.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "DragonBreathWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Dragon Breath",
+    "description": "CPU and board temperatures, fan, power and EC profile",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  },
+  "license": "MIT"
+}

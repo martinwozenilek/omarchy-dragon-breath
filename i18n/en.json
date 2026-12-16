@@ -1,0 +1,20 @@
+{
+  "title": "Dragon Breath",
+  "tooltip": "Hottest CPU core: %1",
+  "tooltip.none": "No CPU temperature found",
+  "cpu": "CPU (hottest core)",
+  "board": "Board (hottest EC sensor)",
+  "fan": "Fan",
+  "fan.off": "Off",
+  "fan.rpm": "%1 rpm",
+  "power": "Power profile",
+  "power.power-saver": "Power saver",
+  "power.balanced": "Balanced",
+  "power.performance": "Performance",
+  "ecprofile": "EC profile",
+  "ecprofile.low-power": "Low power",
+  "ecprofile.balanced": "Balanced",
+  "ecprofile.balanced-performance": "Balanced performance",
+  "ecprofile.performance": "Performance",
+  "sensors": "EC board sensors"
+}
