@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Dragon Breath is an Omarchy shell plugin (QML, runs inside the long-lived `omarchy-shell` Quickshell process), plugin id
+DragonBreath is an Omarchy shell plugin (QML, runs inside the long-lived `omarchy-shell` Quickshell process), plugin id
 `dragonbreath.thermal`. The bar shows only a thermometer that follows the hottest CPU core (Material Design glyphs from the Nerd
 Font, picked by `Model.thermometer()`): `md-thermometer_low` below 50 °C, `md-thermometer` from 50, `md-thermometer_high` in the
 theme's `warning` colour from 80, `md-thermometer_alert` in `urgent` from 90. The temperature itself is shown only in the card and the tooltip (the user

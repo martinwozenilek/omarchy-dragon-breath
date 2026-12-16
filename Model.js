@@ -1,4 +1,4 @@
-// Pure logic for Dragon Breath; no QML, tested with node (tests/model.test.js).
+// Pure logic for DragonBreath; no QML, tested with node (tests/model.test.js).
 
 // Thresholds for the bar icon, in °C: below COOL the low thermometer, from WARM the high one (warning colour),
 // from HOT the alert one (urgent colour).

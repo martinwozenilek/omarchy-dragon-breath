@@ -1,5 +1,5 @@
 #!/bin/sh
-# Dragon Breath sampler: read-only, prints tab-separated lines (see Model.js parse()).
+# DragonBreath sampler: read-only, prints tab-separated lines (see Model.js parse()).
 m=0
 for h in /sys/class/hwmon/hwmon*; do
   read -r n < "$h/name" 2>/dev/null || continue

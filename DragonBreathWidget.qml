@@ -6,7 +6,7 @@ import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
-// Dragon Breath: a thermometer on the bar that follows the hottest CPU core (low below 50 °C, normal, high in the warning
+// DragonBreath: a thermometer on the bar that follows the hottest CPU core (low below 50 °C, normal, high in the warning
 // colour from 80 °C, alert in the urgent colour from 90 °C).
 // Click opens a card with the CPU, the fan, the power profile, the Surface EC's own platform profile
 // and its board sensors. Everything is read from /sys by sampler.sh (read-only, no root); parts a

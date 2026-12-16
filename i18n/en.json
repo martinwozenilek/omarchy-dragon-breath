@@ -1,5 +1,5 @@
 {
-  "title": "Dragon Breath",
+  "title": "DragonBreath",
   "tooltip": "Hottest CPU core: %1",
   "tooltip.none": "No CPU temperature found",
   "cpu": "CPU (hottest core)",
