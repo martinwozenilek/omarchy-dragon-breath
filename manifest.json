@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "dragonbreath.thermal",
   "name": "DragonBreath",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "author": "martinwozenilek",
   "description": "Shows how hot a Snapdragon laptop runs and how hard it breathes: the hottest CPU core on the bar; CPU, Surface EC board sensors, fan, power profile and EC profile in its card.",
   "kinds": [
