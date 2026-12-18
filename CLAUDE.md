@@ -21,8 +21,13 @@ omarchy agent look plugin .                    # render the bar icon offscreen, 
 omarchy agent look plugin . --set sampling=false --set 'sample={"cpu":93,"ec":[],"fan":0,"ecProfile":""}'   # preview a state
 ```
 
-Installing for testing: the plugin in `~/.config/omarchy/plugins/dragonbreath.thermal` is a **copy** of this repo:
-`rsync -a --delete --exclude .git ./ ~/.config/omarchy/plugins/dragonbreath.thermal/` (a symlink to this repo didn't pick up changes).
+Installed plugin: `~/.config/omarchy/plugins/dragonbreath.thermal` is a **git checkout from GitHub**
+(`omarchy plugin add https://github.com/martinwozenilek/omarchy-dragon-breath.git`), so a release reaches it by committing, pushing
+and then `omarchy plugin update dragonbreath.thermal --yes` (fast-forward only). To try unpushed changes, copy them over the checkout
+with `rsync -a --delete --exclude .git ./ ~/.config/omarchy/plugins/dragonbreath.thermal/` (the `.git` of the checkout survives; a
+symlink to this repo didn't pick up changes), but afterwards run `git -C ~/.config/omarchy/plugins/dragonbreath.thermal reset --hard`
+and `… clean -fd` before the next update, or its fast-forward fails on the dirty working tree.
+Releases bump `version` in `manifest.json` in a separate commit "DragonBreath x.y.z".
 The log line "quickshell.qmlscanner: Module path … is outside of the config folder" appears for every third-party plugin and is harmless.
 **`omarchy-shell shell reloadPlugins` keeps the old
 QML cached**: after changing any `.qml`, run `omarchy-restart-shell`, or the bar shows old code. The card exists only on the real bar:
