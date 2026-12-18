@@ -8,13 +8,13 @@
   "fan.off": "Off",
   "fan.rpm": "%1 rpm",
   "power": "Power profile",
-  "power.power-saver": "Power saver",
+  "power.power-saver": "Power Saver",
   "power.balanced": "Balanced",
   "power.performance": "Performance",
   "ecprofile": "EC profile",
-  "ecprofile.low-power": "Low power",
+  "ecprofile.low-power": "Low Power",
   "ecprofile.balanced": "Balanced",
-  "ecprofile.balanced-performance": "Balanced performance",
+  "ecprofile.balanced-performance": "Balanced Performance",
   "ecprofile.performance": "Performance",
   "sensors": "EC board sensors"
 }
